@@ -161,7 +161,16 @@ extension Style {
   
   static let defaultLineHeights: [CGFloat] = [1.0, 1.2, 1.5, 2.0, 2.5, 3.5, 4.0, 5.0]
   
-  static let defaultStyles: [Style] = [
+  /// The presets on offer. DEBUG builds launched with `-presets proposed` show the proposed set
+  /// instead, so the two can be compared on the same screens.
+  static let defaultStyles: [Style] = {
+    #if DEBUG
+    if PresetSet.isProposed { return proposedStyles }
+    #endif
+    return currentStyles
+  }()
+
+  static let currentStyles: [Style] = [
     Style(foregroundColor: Color(r: 240, g: 214, b: 187), backgroundColor: Color(r: 53, g: 53, b: 53), fontSize: 28.0, fontName: "SourceSans3-Roman_Regular"),
     Style(foregroundColor: Color(r: 226, g: 223, b: 218), backgroundColor: Color(r: 38, g: 38, b: 38), fontSize: 28.0, fontName: "QuattrocentoSans"),
     Style(foregroundColor: Color(r: 249, g: 246, b: 239), backgroundColor: Color(r: 109, g: 106, b: 101), fontSize: 28.0, fontName: "FanwoodText-Regular"),
@@ -213,5 +222,101 @@ extension Style {
 extension Color {
   init(r: Int, g: Int, b: Int) {
     self.init(red: Double(r) / 255.0, green: Double(g) / 255.0, blue: Double(b) / 255.0)
+  }
+}
+
+// MARK: - Proposed presets
+
+/// One proposed preset: ink on paper in one font, with where its colours come from.
+struct PresetSpec {
+  let name: String
+  let ink: UInt32
+  let paper: UInt32
+  let font: String
+  let source: String
+
+  var style: Style {
+    Style(foregroundColor: Color(hex: ink), backgroundColor: Color(hex: paper), fontSize: 28.0, fontName: font)
+  }
+}
+
+enum PresetSet {
+  #if DEBUG
+  static let isProposed: Bool = {
+    let args = ProcessInfo.processInfo.arguments
+    guard let index = args.firstIndex(of: "-presets"), index + 1 < args.count else { return false }
+    return args[index + 1] == "proposed"
+  }()
+  #endif
+
+  /// Light and dark variants sit next to each other. Every pair passes WCAG AA (4.5:1) for body text.
+  static let proposed: [PresetSpec] = [
+    .init(name: "Lavender", ink: 0x251F54, paper: 0xD1C8FF, font: "Poppins-Medium", source: "Current default"),
+    .init(name: "Paper", ink: 0x100F0F, paper: 0xFFFCF0, font: "Charter-Roman", source: "Flexoki light"),
+    .init(name: "Paper Night", ink: 0xCECDC3, paper: 0x100F0F, font: "Charter-Roman", source: "Flexoki dark"),
+    .init(name: "Sepia", ink: 0x5B4636, paper: 0xF4ECD8, font: "Palatino-Roman", source: "E-reader sepia"),
+    .init(name: "Solarized Light", ink: 0x586E75, paper: 0xFDF6E3, font: "SourceSerif4-Regular", source: "Solarized light"),
+    .init(name: "Solarized Dark", ink: 0x93A1A1, paper: 0x002B36, font: "SourceSerif4-Regular", source: "Solarized dark"),
+    .init(name: "Nord Snow", ink: 0x2E3440, paper: 0xECEFF4, font: "AvenirNext-Medium", source: "Nord"),
+    .init(name: "Nord Night", ink: 0xD8DEE9, paper: 0x2E3440, font: "AvenirNext-Medium", source: "Nord"),
+    .init(name: "Nord Frost", ink: 0x2E3440, paper: 0x88C0D0, font: "AvenirNext-Medium", source: "Nord"),
+    .init(name: "Rosé Pine Dawn", ink: 0x464261, paper: 0xFAF4ED, font: "Lora-Regular", source: "Rosé Pine Dawn"),
+    .init(name: "Rosé Pine", ink: 0xE0DEF4, paper: 0x191724, font: "Lora-Regular", source: "Rosé Pine"),
+    .init(name: "Rosé Pine Moon", ink: 0xEA9A97, paper: 0x232136, font: "Lora-Regular", source: "Rosé Pine Moon"),
+    .init(name: "Gruvbox Light", ink: 0x3C3836, paper: 0xFBF1C7, font: "AmericanTypewriter", source: "Gruvbox light"),
+    .init(name: "Gruvbox Dark", ink: 0xEBDBB2, paper: 0x282828, font: "AmericanTypewriter", source: "Gruvbox dark"),
+    .init(name: "Gruvbox Gold", ink: 0xFABD2F, paper: 0x282828, font: "AmericanTypewriter", source: "Gruvbox dark"),
+    .init(name: "Latte", ink: 0x4C4F69, paper: 0xEFF1F5, font: "Nunito-Regular", source: "Catppuccin Latte"),
+    .init(name: "Mocha", ink: 0xCDD6F4, paper: 0x1E1E2E, font: "Nunito-Regular", source: "Catppuccin Mocha"),
+    .init(name: "Lotus", ink: 0x545464, paper: 0xF2ECBC, font: "EBGaramond-Regular", source: "Kanagawa Lotus"),
+    .init(name: "Wave", ink: 0xDCD7BA, paper: 0x1F1F28, font: "EBGaramond-Regular", source: "Kanagawa Wave"),
+    .init(name: "Everforest", ink: 0xD3C6AA, paper: 0x2D353B, font: "Optima-Regular", source: "Everforest dark"),
+    .init(name: "Dracula", ink: 0xFF79C6, paper: 0x282A36, font: "Futura-Medium", source: "Dracula"),
+    .init(name: "Alucard", ink: 0x1F1F1F, paper: 0xFFFBEB, font: "Futura-Medium", source: "Dracula light"),
+    .init(name: "Tokyo Night", ink: 0xC0CAF5, paper: 0x1A1B26, font: "GillSans", source: "Tokyo Night"),
+    .init(name: "Tokyo Day", ink: 0x3760BF, paper: 0xE1E2E7, font: "GillSans", source: "Tokyo Night Day"),
+    .init(name: "Mint", ink: 0x030504, paper: 0x97EBD4, font: "Lato-Regular", source: "Current, kept"),
+    .init(name: "Blush", ink: 0x000000, paper: 0xFAC9BB, font: "Slabo27px-Regular", source: "Current, kept"),
+    .init(name: "Coral", ink: 0xFFF5F5, paper: 0xC8102E, font: "SourceSans3-Roman_Regular", source: "Current, fixed"),
+    .init(name: "Lagoon", ink: 0x0B2E3A, paper: 0x49C0D4, font: "PontanoSans-Regular", source: "Current, fixed"),
+    .init(name: "Indigo", ink: 0xF5F5FD, paper: 0x604DFF, font: "OpenSans-Regular", source: "Current, kept"),
+    .init(name: "Midnight Peach", ink: 0xDBA988, paper: 0x162C3A, font: "JosefinSansRoman-Regular", source: "Current, kept"),
+    .init(name: "Rust", ink: 0xF8D6B8, paper: 0x773819, font: "Andika", source: "Current, kept"),
+    .init(name: "Harbour", ink: 0x1B3B46, paper: 0xEBDDD4, font: "MontserratRoman-Regular", source: "Current, kept"),
+    .init(name: "Parchment", ink: 0x50312F, paper: 0xDBCCB5, font: "Alice-Regular", source: "Current, kept"),
+    .init(name: "Slate", ink: 0xE8E9F0, paper: 0x30304B, font: "Inconsolata-Regular", source: "Current, kept"),
+    .init(name: "Stone", ink: 0x2A2E2F, paper: 0xDCDDD7, font: "LibreBaskerville-Regular", source: "Current, kept"),
+    .init(name: "Charcoal", ink: 0xF0D6BB, paper: 0x353535, font: "SourceSans3-Roman_Regular", source: "Current, kept"),
+  ]
+
+  /// For comparing samples: the proposed preset each current preset index would become.
+  static let replacement: [Int: String] = [
+    0: "Charcoal", 2: "Wave", 4: "Stone", 7: "Rosé Pine", 8: "Nord Night", 9: "Rust", 10: "Parchment",
+    11: "Midnight Peach", 12: "Harbour", 13: "Gruvbox Gold", 14: "Paper", 15: "Sepia", 16: "Dracula",
+    18: "Latte", 21: "Tokyo Night", 23: "Lotus", 24: "Paper Night", 25: "Indigo", 26: "Gruvbox Gold",
+    28: "Lavender", 29: "Coral", 31: "Blush", 32: "Nord Snow", 33: "Lagoon", 34: "Rust", 35: "Mocha",
+    36: "Solarized Dark", 38: "Everforest", 39: "Solarized Light", 40: "Gruvbox Light", 41: "Nord Frost",
+    42: "Rosé Pine Dawn", 44: "Rosé Pine Moon",
+  ]
+
+  /// The index in `Style.defaultStyles` a sample's preset index points to in the active set.
+  static func index(forSamplePreset preset: Int) -> Int {
+    #if DEBUG
+    if isProposed {
+      let name = replacement[preset] ?? "Lavender"
+      return proposed.firstIndex { $0.name == name } ?? 0
+    }
+    #endif
+    return preset
+  }
+}
+
+extension Style {
+  static let proposedStyles: [Style] = PresetSet.proposed.map(\.style)
+}
+
+extension Color {
+  init(hex: UInt32) {
+    self.init(r: Int(hex >> 16 & 0xFF), g: Int(hex >> 8 & 0xFF), b: Int(hex & 0xFF))
   }
 }

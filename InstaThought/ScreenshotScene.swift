@@ -17,6 +17,8 @@ enum ScreenshotScene: String, CaseIterable {
   case sampleAudit
   /// One group of controls on its own, for before/after crops: `-screenshotScene controls -group chips`.
   case controls
+  /// Renders one short passage in every preset and writes the pages to Documents/presets.
+  case presetSheet
 
   static let current: ScreenshotScene? = {
     let args = ProcessInfo.processInfo.arguments
@@ -60,6 +62,11 @@ enum ScreenshotScene: String, CaseIterable {
     }
 
     if self == .controls { return }
+    if self == .presetSheet {
+      await pause(2)
+      Self.renderPresetSheet()
+      return
+    }
     if self == .sampleAudit {
       // Pages only draw once the app is on screen.
       await pause(2)
@@ -145,6 +152,21 @@ enum ScreenshotScene: String, CaseIterable {
     let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
     try? data?.write(to: dir.appendingPathComponent("report.json"))
     print("AUDIT done: \(report.count) samples in \(dir.path)")
+  }
+
+  @MainActor
+  private static func renderPresetSheet() {
+    let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("presets")
+    try? FileManager.default.removeItem(at: dir)
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let text = "Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all."
+    for (i, preset) in Style.defaultStyles.enumerated() {
+      let style = Style(foregroundColor: preset.foregroundColor, backgroundColor: preset.backgroundColor, fontSize: 26,
+                        lineHeight: 1.5, fontName: preset.fontName, shape: .square)
+      guard let page = RenderService.renderPreviews(text: text, style: style).first else { continue }
+      try? page.image.pngData()?.write(to: dir.appendingPathComponent(String(format: "%02d.png", i)))
+    }
+    print("PRESETS done: \(Style.defaultStyles.count) in \(dir.path)")
   }
 
   private static func widestLine(_ text: String, style: Style) -> Double {

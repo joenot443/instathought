@@ -139,8 +139,9 @@ struct SampleStyle: Codable {
 
   /// A fresh copy of the preset with the overrides applied, so editing it never changes the preset.
   func makeStyle() -> Style? {
-    guard Style.defaultStyles.indices.contains(preset) else { return nil }
-    let base = Style.defaultStyles[preset]
+    let index = PresetSet.index(forSamplePreset: preset)
+    guard Style.defaultStyles.indices.contains(index) else { return nil }
+    let base = Style.defaultStyles[index]
     let style = Style(foregroundColor: base.foregroundColor, backgroundColor: base.backgroundColor,
                       fontSize: size ?? base.fontSize, padding: base.padding, verticalPadding: base.verticalPadding,
                       lineHeight: lineHeight ?? base.lineHeight, fontName: base.fontName, shape: base.shape)
