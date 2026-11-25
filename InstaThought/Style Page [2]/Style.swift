@@ -161,16 +161,9 @@ extension Style {
   
   static let defaultLineHeights: [CGFloat] = [1.0, 1.2, 1.5, 2.0, 2.5, 3.5, 4.0, 5.0]
   
-  /// The presets on offer. DEBUG builds launched with `-presets proposed` show the proposed set
-  /// instead, so the two can be compared on the same screens.
-  static let defaultStyles: [Style] = {
-    #if DEBUG
-    if PresetSet.isProposed { return proposedStyles }
-    #endif
-    return currentStyles
-  }()
-
-  static let currentStyles: [Style] = [
+  /// The presets on offer. Samples in samples.json point into this list by index, so append new
+  /// presets at the end. Every pair passes WCAG AA (4.5:1) for body text.
+  static let defaultStyles: [Style] = [
     Style(foregroundColor: Color(r: 240, g: 214, b: 187), backgroundColor: Color(r: 53, g: 53, b: 53), fontSize: 28.0, fontName: "SourceSans3-Roman_Regular"),
     Style(foregroundColor: Color(r: 226, g: 223, b: 218), backgroundColor: Color(r: 38, g: 38, b: 38), fontSize: 28.0, fontName: "QuattrocentoSans"),
     Style(foregroundColor: Color(r: 249, g: 246, b: 239), backgroundColor: Color(r: 109, g: 106, b: 101), fontSize: 28.0, fontName: "FanwoodText-Regular"),
@@ -180,11 +173,9 @@ extension Style {
     Style(foregroundColor: Color(r: 33, g: 29, b: 30), backgroundColor: Color(r: 233, g: 230, b: 225), fontSize: 28.0, fontName: "ProzaLibre-Regular"),
     Style(foregroundColor: Color(r: 249, g: 249, b: 249), backgroundColor: Color(r: 51, g: 47, b: 48), fontSize: 28.0, fontName: "EBGaramond-Regular"),
     Style(foregroundColor: Color(r: 235, g: 235, b: 235), backgroundColor: Color(r: 55, g: 66, b: 88), fontSize: 28.0, fontName: "SourceSans3-Roman_Regular"),
-    Style(foregroundColor: Color(r: 219, g: 204, b: 181), backgroundColor: Color(r: 181, g: 104, b: 76), fontSize: 28.0, fontName: "FaunaOne-Regular"),
     Style(foregroundColor: Color(r: 80, g: 49, b: 47), backgroundColor: Color(r: 219, g: 204, b: 181), fontSize: 28.0, fontName: "Alice-Regular"),
     Style(foregroundColor: Color(r: 219, g: 169, b: 136), backgroundColor: Color(r: 22, g: 44, b: 58), fontSize: 28.0, fontName: "JosefinSansRoman-Regular"),
     Style(foregroundColor: Color(r: 27, g: 59, b: 70), backgroundColor: Color(r: 235, g: 221, b: 212), fontSize: 28.0, fontName: "MontserratRoman-Regular"),
-    Style(foregroundColor: Color(r: 219, g: 172, b: 111), backgroundColor: Color(r: 123, g: 51, b: 52), fontSize: 28.0, fontName: "JosefinSansRoman-Regular"),
     Style(foregroundColor: Color(r: 33, g: 29, b: 30), backgroundColor: Color(r: 233, g: 230, b: 225), fontSize: 28.0, fontName: "Roboto-Regular"),
     Style(foregroundColor: Color(r: 85, g: 85, b: 83), backgroundColor: Color(r: 238, g: 221, b: 211), fontSize: 28.0, fontName: "Karla-Regular"),
     Style(foregroundColor: Color(r: 251, g: 245, b: 245), backgroundColor: Color(r: 45, g: 44, b: 42), fontSize: 28.0, fontName: "Merriweather-Regular"),
@@ -200,22 +191,40 @@ extension Style {
     Style(foregroundColor: Color(r: 253, g: 191, b: 45), backgroundColor: Color(r: 39, g: 39, b: 39), fontSize: 28.0, fontName: "Nunito-Regular"),
     Style(foregroundColor: Color(r: 3, g: 5, b: 4), backgroundColor: Color(r: 151, g: 235, b: 212), fontSize: 28.0, fontName: "Lato-Regular"),
     Style(foregroundColor: Color(r: 37, g: 31, b: 84), backgroundColor: Color(r: 209, g: 200, b: 255), fontSize: 28.0, fontName: "Poppins-Medium"),
-    Style(foregroundColor: Color(r: 251, g: 233, b: 234), backgroundColor: Color(r: 251, g: 74, b: 84), fontSize: 28.0, fontName: "SourceSans3-Roman_Regular"),
     Style(foregroundColor: Color(r: 232, g: 233, b: 240), backgroundColor: Color(r: 48, g: 48, b: 75), fontSize: 28.0, fontName: "Inconsolata-Regular"),
     Style(foregroundColor: Color(r: 0, g: 0, b: 0), backgroundColor: Color(r: 250, g: 201, b: 187), fontSize: 28.0, fontName: "Slabo27px-Regular"),
     Style(foregroundColor: Color(r: 14, g: 21, b: 21), backgroundColor: Color(r: 236, g: 238, b: 240), fontSize: 28.0, fontName: "Ledger-Regular"),
-    Style(foregroundColor: Color(r: 245, g: 255, b: 254), backgroundColor: Color(r: 73, g: 192, b: 212), fontSize: 28.0, fontName: "PontanoSans-Regular"),
     Style(foregroundColor: Color(r: 248, g: 214, b: 184), backgroundColor: Color(r: 119, g: 56, b: 25), fontSize: 28.0, fontName: "Andika"),
     Style(foregroundColor: Color(r: 249, g: 250, b: 251), backgroundColor: Color(r: 46, g: 46, b: 50), fontSize: 28.0, fontName: "CrimsonText-Regular"),
     Style(foregroundColor: Color(r: 240, g: 228, b: 216), backgroundColor: Color(r: 45, g: 45, b: 43), fontSize: 28.0, fontName: "SourceSerif4-Regular"),
-    Style(foregroundColor: Color(r: 255, g: 255, b: 255), backgroundColor: Color(r: 176, g: 168, b: 157), fontSize: 28.0, fontName: "Cantarell-Regular"),
     Style(foregroundColor: Color(r: 230, g: 230, b: 231), backgroundColor: Color(r: 88, g: 74, b: 68), fontSize: 28.0, fontName: "OpenSans-Regular"),
-    Style(foregroundColor: Color(r: 174, g: 144, b: 115), backgroundColor: Color(r: 243, g: 242, b: 242), fontSize: 28.0, fontName: "OpenSans-Regular"),
     Style(foregroundColor: Color(r: 0, g: 0, b: 0), backgroundColor: Color(r: 251, g: 242, b: 233), fontSize: 28.0, fontName: "OpenSans-Regular"),
-    Style(foregroundColor: Color(r: 249, g: 249, b: 249), backgroundColor: Color(r: 128, g: 132, b: 141), fontSize: 28.0, fontName: "SourceSans3-Roman_Regular"),
-    Style(foregroundColor: Color(r: 234, g: 236, b: 248), backgroundColor: Color(r: 205, g: 180, b: 150), fontSize: 28.0, fontName: "Cabin-Regular"),
-    Style(foregroundColor: Color(r: 255, g: 255, b: 255), backgroundColor: Color(r: 179, g: 180, b: 184), fontSize: 28.0, fontName: "Cabin-Regular"),
     Style(foregroundColor: Color(r: 249, g: 249, b: 249), backgroundColor: Color(r: 45, g: 45, b: 43), fontSize: 28.0, fontName: "OpenSans-Regular"),
+    // From well-known editor palettes, light and dark versions together. Sources and licenses
+    // (all MIT or Apache-2.0) are listed in review/styles/index.html.
+    Style(foregroundColor: Color(hex: 0x100F0F), backgroundColor: Color(hex: 0xFFFCF0), fontSize: 28.0, fontName: "Charter-Roman"), // Flexoki light
+    Style(foregroundColor: Color(hex: 0xCECDC3), backgroundColor: Color(hex: 0x100F0F), fontSize: 28.0, fontName: "Charter-Roman"), // Flexoki dark
+    Style(foregroundColor: Color(hex: 0x5B4636), backgroundColor: Color(hex: 0xF4ECD8), fontSize: 28.0, fontName: "Palatino-Roman"), // E-reader sepia
+    Style(foregroundColor: Color(hex: 0x586E75), backgroundColor: Color(hex: 0xFDF6E3), fontSize: 28.0, fontName: "SourceSerif4-Regular"), // Solarized light
+    Style(foregroundColor: Color(hex: 0x93A1A1), backgroundColor: Color(hex: 0x002B36), fontSize: 28.0, fontName: "SourceSerif4-Regular"), // Solarized dark
+    Style(foregroundColor: Color(hex: 0x2E3440), backgroundColor: Color(hex: 0xECEFF4), fontSize: 28.0, fontName: "AvenirNext-Medium"), // Nord
+    Style(foregroundColor: Color(hex: 0xD8DEE9), backgroundColor: Color(hex: 0x2E3440), fontSize: 28.0, fontName: "AvenirNext-Medium"), // Nord
+    Style(foregroundColor: Color(hex: 0x2E3440), backgroundColor: Color(hex: 0x88C0D0), fontSize: 28.0, fontName: "AvenirNext-Medium"), // Nord
+    Style(foregroundColor: Color(hex: 0x464261), backgroundColor: Color(hex: 0xFAF4ED), fontSize: 28.0, fontName: "Lora-Regular"), // Rosé Pine Dawn
+    Style(foregroundColor: Color(hex: 0xE0DEF4), backgroundColor: Color(hex: 0x191724), fontSize: 28.0, fontName: "Lora-Regular"), // Rosé Pine
+    Style(foregroundColor: Color(hex: 0xEA9A97), backgroundColor: Color(hex: 0x232136), fontSize: 28.0, fontName: "Lora-Regular"), // Rosé Pine Moon
+    Style(foregroundColor: Color(hex: 0x3C3836), backgroundColor: Color(hex: 0xFBF1C7), fontSize: 28.0, fontName: "AmericanTypewriter"), // Gruvbox light
+    Style(foregroundColor: Color(hex: 0xEBDBB2), backgroundColor: Color(hex: 0x282828), fontSize: 28.0, fontName: "AmericanTypewriter"), // Gruvbox dark
+    Style(foregroundColor: Color(hex: 0xFABD2F), backgroundColor: Color(hex: 0x282828), fontSize: 28.0, fontName: "AmericanTypewriter"), // Gruvbox dark, yellow
+    Style(foregroundColor: Color(hex: 0x4C4F69), backgroundColor: Color(hex: 0xEFF1F5), fontSize: 28.0, fontName: "Nunito-Regular"), // Catppuccin Latte
+    Style(foregroundColor: Color(hex: 0xCDD6F4), backgroundColor: Color(hex: 0x1E1E2E), fontSize: 28.0, fontName: "Nunito-Regular"), // Catppuccin Mocha
+    Style(foregroundColor: Color(hex: 0x545464), backgroundColor: Color(hex: 0xF2ECBC), fontSize: 28.0, fontName: "EBGaramond-Regular"), // Kanagawa Lotus
+    Style(foregroundColor: Color(hex: 0xDCD7BA), backgroundColor: Color(hex: 0x1F1F28), fontSize: 28.0, fontName: "EBGaramond-Regular"), // Kanagawa Wave
+    Style(foregroundColor: Color(hex: 0xD3C6AA), backgroundColor: Color(hex: 0x2D353B), fontSize: 28.0, fontName: "Optima-Regular"), // Everforest dark
+    Style(foregroundColor: Color(hex: 0xFF79C6), backgroundColor: Color(hex: 0x282A36), fontSize: 28.0, fontName: "Futura-Medium"), // Dracula
+    Style(foregroundColor: Color(hex: 0x1F1F1F), backgroundColor: Color(hex: 0xFFFBEB), fontSize: 28.0, fontName: "Futura-Medium"), // Dracula light
+    Style(foregroundColor: Color(hex: 0xC0CAF5), backgroundColor: Color(hex: 0x1A1B26), fontSize: 28.0, fontName: "GillSans"), // Tokyo Night
+    Style(foregroundColor: Color(hex: 0x3760BF), backgroundColor: Color(hex: 0xE1E2E7), fontSize: 28.0, fontName: "GillSans"), // Tokyo Night Day
   ]
 }
 
@@ -223,99 +232,7 @@ extension Color {
   init(r: Int, g: Int, b: Int) {
     self.init(red: Double(r) / 255.0, green: Double(g) / 255.0, blue: Double(b) / 255.0)
   }
-}
 
-// MARK: - Proposed presets
-
-/// One proposed preset: ink on paper in one font, with where its colours come from.
-struct PresetSpec {
-  let name: String
-  let ink: UInt32
-  let paper: UInt32
-  let font: String
-  let source: String
-
-  var style: Style {
-    Style(foregroundColor: Color(hex: ink), backgroundColor: Color(hex: paper), fontSize: 28.0, fontName: font)
-  }
-}
-
-enum PresetSet {
-  #if DEBUG
-  static let isProposed: Bool = {
-    let args = ProcessInfo.processInfo.arguments
-    guard let index = args.firstIndex(of: "-presets"), index + 1 < args.count else { return false }
-    return args[index + 1] == "proposed"
-  }()
-  #endif
-
-  /// Light and dark variants sit next to each other. Every pair passes WCAG AA (4.5:1) for body text.
-  static let proposed: [PresetSpec] = [
-    .init(name: "Lavender", ink: 0x251F54, paper: 0xD1C8FF, font: "Poppins-Medium", source: "Current default"),
-    .init(name: "Paper", ink: 0x100F0F, paper: 0xFFFCF0, font: "Charter-Roman", source: "Flexoki light"),
-    .init(name: "Paper Night", ink: 0xCECDC3, paper: 0x100F0F, font: "Charter-Roman", source: "Flexoki dark"),
-    .init(name: "Sepia", ink: 0x5B4636, paper: 0xF4ECD8, font: "Palatino-Roman", source: "E-reader sepia"),
-    .init(name: "Solarized Light", ink: 0x586E75, paper: 0xFDF6E3, font: "SourceSerif4-Regular", source: "Solarized light"),
-    .init(name: "Solarized Dark", ink: 0x93A1A1, paper: 0x002B36, font: "SourceSerif4-Regular", source: "Solarized dark"),
-    .init(name: "Nord Snow", ink: 0x2E3440, paper: 0xECEFF4, font: "AvenirNext-Medium", source: "Nord"),
-    .init(name: "Nord Night", ink: 0xD8DEE9, paper: 0x2E3440, font: "AvenirNext-Medium", source: "Nord"),
-    .init(name: "Nord Frost", ink: 0x2E3440, paper: 0x88C0D0, font: "AvenirNext-Medium", source: "Nord"),
-    .init(name: "Rosé Pine Dawn", ink: 0x464261, paper: 0xFAF4ED, font: "Lora-Regular", source: "Rosé Pine Dawn"),
-    .init(name: "Rosé Pine", ink: 0xE0DEF4, paper: 0x191724, font: "Lora-Regular", source: "Rosé Pine"),
-    .init(name: "Rosé Pine Moon", ink: 0xEA9A97, paper: 0x232136, font: "Lora-Regular", source: "Rosé Pine Moon"),
-    .init(name: "Gruvbox Light", ink: 0x3C3836, paper: 0xFBF1C7, font: "AmericanTypewriter", source: "Gruvbox light"),
-    .init(name: "Gruvbox Dark", ink: 0xEBDBB2, paper: 0x282828, font: "AmericanTypewriter", source: "Gruvbox dark"),
-    .init(name: "Gruvbox Gold", ink: 0xFABD2F, paper: 0x282828, font: "AmericanTypewriter", source: "Gruvbox dark"),
-    .init(name: "Latte", ink: 0x4C4F69, paper: 0xEFF1F5, font: "Nunito-Regular", source: "Catppuccin Latte"),
-    .init(name: "Mocha", ink: 0xCDD6F4, paper: 0x1E1E2E, font: "Nunito-Regular", source: "Catppuccin Mocha"),
-    .init(name: "Lotus", ink: 0x545464, paper: 0xF2ECBC, font: "EBGaramond-Regular", source: "Kanagawa Lotus"),
-    .init(name: "Wave", ink: 0xDCD7BA, paper: 0x1F1F28, font: "EBGaramond-Regular", source: "Kanagawa Wave"),
-    .init(name: "Everforest", ink: 0xD3C6AA, paper: 0x2D353B, font: "Optima-Regular", source: "Everforest dark"),
-    .init(name: "Dracula", ink: 0xFF79C6, paper: 0x282A36, font: "Futura-Medium", source: "Dracula"),
-    .init(name: "Alucard", ink: 0x1F1F1F, paper: 0xFFFBEB, font: "Futura-Medium", source: "Dracula light"),
-    .init(name: "Tokyo Night", ink: 0xC0CAF5, paper: 0x1A1B26, font: "GillSans", source: "Tokyo Night"),
-    .init(name: "Tokyo Day", ink: 0x3760BF, paper: 0xE1E2E7, font: "GillSans", source: "Tokyo Night Day"),
-    .init(name: "Mint", ink: 0x030504, paper: 0x97EBD4, font: "Lato-Regular", source: "Current, kept"),
-    .init(name: "Blush", ink: 0x000000, paper: 0xFAC9BB, font: "Slabo27px-Regular", source: "Current, kept"),
-    .init(name: "Coral", ink: 0xFFF5F5, paper: 0xC8102E, font: "SourceSans3-Roman_Regular", source: "Current, fixed"),
-    .init(name: "Lagoon", ink: 0x0B2E3A, paper: 0x49C0D4, font: "PontanoSans-Regular", source: "Current, fixed"),
-    .init(name: "Indigo", ink: 0xF5F5FD, paper: 0x604DFF, font: "OpenSans-Regular", source: "Current, kept"),
-    .init(name: "Midnight Peach", ink: 0xDBA988, paper: 0x162C3A, font: "JosefinSansRoman-Regular", source: "Current, kept"),
-    .init(name: "Rust", ink: 0xF8D6B8, paper: 0x773819, font: "Andika", source: "Current, kept"),
-    .init(name: "Harbour", ink: 0x1B3B46, paper: 0xEBDDD4, font: "MontserratRoman-Regular", source: "Current, kept"),
-    .init(name: "Parchment", ink: 0x50312F, paper: 0xDBCCB5, font: "Alice-Regular", source: "Current, kept"),
-    .init(name: "Slate", ink: 0xE8E9F0, paper: 0x30304B, font: "Inconsolata-Regular", source: "Current, kept"),
-    .init(name: "Stone", ink: 0x2A2E2F, paper: 0xDCDDD7, font: "LibreBaskerville-Regular", source: "Current, kept"),
-    .init(name: "Charcoal", ink: 0xF0D6BB, paper: 0x353535, font: "SourceSans3-Roman_Regular", source: "Current, kept"),
-  ]
-
-  /// For comparing samples: the proposed preset each current preset index would become.
-  static let replacement: [Int: String] = [
-    0: "Charcoal", 2: "Wave", 4: "Stone", 7: "Rosé Pine", 8: "Nord Night", 9: "Rust", 10: "Parchment",
-    11: "Midnight Peach", 12: "Harbour", 13: "Gruvbox Gold", 14: "Paper", 15: "Sepia", 16: "Dracula",
-    18: "Latte", 21: "Tokyo Night", 23: "Lotus", 24: "Paper Night", 25: "Indigo", 26: "Gruvbox Gold",
-    28: "Lavender", 29: "Coral", 31: "Blush", 32: "Nord Snow", 33: "Lagoon", 34: "Rust", 35: "Mocha",
-    36: "Solarized Dark", 38: "Everforest", 39: "Solarized Light", 40: "Gruvbox Light", 41: "Nord Frost",
-    42: "Rosé Pine Dawn", 44: "Rosé Pine Moon",
-  ]
-
-  /// The index in `Style.defaultStyles` a sample's preset index points to in the active set.
-  static func index(forSamplePreset preset: Int) -> Int {
-    #if DEBUG
-    if isProposed {
-      let name = replacement[preset] ?? "Lavender"
-      return proposed.firstIndex { $0.name == name } ?? 0
-    }
-    #endif
-    return preset
-  }
-}
-
-extension Style {
-  static let proposedStyles: [Style] = PresetSet.proposed.map(\.style)
-}
-
-extension Color {
   init(hex: UInt32) {
     self.init(r: Int(hex >> 16 & 0xFF), g: Int(hex >> 8 & 0xFF), b: Int(hex & 0xFF))
   }
