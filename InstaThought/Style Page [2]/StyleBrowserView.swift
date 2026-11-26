@@ -24,6 +24,7 @@ struct StyleBrowserView: View {
       .padding(.top, 22)
       .padding(.bottom, 14)
 
+      ScrollViewReader { proxy in
       ScrollView {
         LazyVGrid(columns: columns, spacing: 14) {
           ForEach(styles.indices, id: \.self) { index in
@@ -33,10 +34,17 @@ struct StyleBrowserView: View {
               dismiss()
             }
             .aspectRatio(0.8, contentMode: .fit)
+            .id(index)
           }
         }
         .padding(.horizontal, 17)
         .padding(.bottom, 24)
+      }
+      #if DEBUG
+      .onAppear {
+        if let index = ScreenshotScene.presetScrollTarget { proxy.scrollTo(index, anchor: .top) }
+      }
+      #endif
       }
     }
     .background(Cloud.sky.ignoresSafeArea())

@@ -35,6 +35,13 @@ enum ScreenshotScene: String, CaseIterable {
     }
   }
 
+  /// `-presetScroll 36` opens the Presets sheet scrolled to that preset.
+  static var presetScrollTarget: Int? {
+    let args = ProcessInfo.processInfo.arguments
+    guard let index = args.firstIndex(of: "-presetScroll"), index + 1 < args.count else { return nil }
+    return Int(args[index + 1])
+  }
+
   static var group: String {
     let args = ProcessInfo.processInfo.arguments
     guard let index = args.firstIndex(of: "-group"), index + 1 < args.count else { return "chips" }
