@@ -247,8 +247,14 @@ final class InstaThoughtUITests: XCTestCase {
   }
 
   private func dismissShareSheet() {
+    // Since iOS 27 the share sheet is a compact popover with no Close button: it closes on a
+    // tap outside it, which lands on a full-screen "dismiss popup" region above the sheet.
+    let outside = app.otherElements["PopoverDismissRegion"]
     let close = app.buttons.matching(NSPredicate(format: "label == 'Close' OR identifier == 'Close'")).firstMatch
-    if close.waitForExistence(timeout: 2) {
+    if outside.waitForExistence(timeout: 2) {
+      outside.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
+      XCTAssertTrue(outside.waitForNonExistence(timeout: 5), "Tapping outside should close the share sheet")
+    } else if close.exists {
       close.tap()
     } else {
       dismissSheet()
