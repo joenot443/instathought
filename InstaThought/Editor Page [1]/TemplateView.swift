@@ -55,7 +55,7 @@ struct TemplateCard: View {
   var body: some View {
     Button(action: onSelect) {
       VStack(alignment: .leading, spacing: 10) {
-        Text(template.content)
+        Text(template.content.firstPage)
           .font(.custom("Lora-Regular", size: 14))
           .lineSpacing(2)
           .lineLimit(6)

@@ -8,6 +8,12 @@
 import Foundation
 
 extension String {
+  /// The text before the first explicit page break ("@" at the start of a line), for previews
+  /// that show one page and shouldn't print the marker.
+  var firstPage: String {
+    components(separatedBy: "\n@").first ?? self
+  }
+
   public static var lorem: String =
   """
   Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.

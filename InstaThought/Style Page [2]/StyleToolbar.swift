@@ -202,7 +202,7 @@ struct PresetThumbnail: View {
     // A real SwiftUI button: the rendered page underneath is display-only, so the outline
     // and ring overlays can't swallow the tap.
     Button(action: onTap) {
-      RenderViewWrapper(text: text, style: thumbnailStyle, onTap: {})
+      RenderViewWrapper(text: text.firstPage, style: thumbnailStyle, onTap: {})
         .allowsHitTesting(false)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Cloud.stroke, lineWidth: Cloud.controlLine))
