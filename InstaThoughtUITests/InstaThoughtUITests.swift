@@ -149,6 +149,23 @@ final class InstaThoughtUITests: XCTestCase {
     pause(1.5)
   }
 
+  /// Tapping the wordmark opens About, with the palette credits and the full licence texts.
+  @MainActor
+  func testAboutShowsCreditsAndLicences() throws {
+    app.launchArguments = ["-screenshotScene", "editor"]
+    app.launch()
+    tap(app.buttons["About InstaThought"])
+    XCTAssertTrue(app.staticTexts["Flexoki"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.links["stephango.com/flexoki"].exists, "Flexoki asks for a link back")
+    let apache = app.buttons["Apache License 2.0"]
+    for _ in 0..<15 where !apache.isHittable { app.swipeUp() }
+    tap(apache)
+    let terms = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION'")).firstMatch
+    XCTAssertTrue(terms.waitForExistence(timeout: 5), "The full Apache licence text should show")
+    tap(app.buttons["Done"])
+    XCTAssertTrue(app.buttons["Make it a page"].waitForExistence(timeout: 5))
+  }
+
   /// Picking an inspiration sample brings its own look with it, not just its words.
   @MainActor
   func testSampleAppliesItsStyle() throws {
@@ -206,9 +223,12 @@ final class InstaThoughtUITests: XCTestCase {
     app.launchArguments = ["-screenshotScene", "style"]
     app.launch()
     XCTAssertTrue(app.buttons["Presets"].waitForExistence(timeout: 15))
-    pause(1)
+    // Pages render on the main thread just after Style appears, and an edge swipe made during
+    // that is dropped. The small-phone simulator needs a few seconds; with 4 s the swipe went
+    // back in 11 of 12 tries at every speed and height tried.
+    pause(4)
     swipeBack()
-    XCTAssertTrue(app.buttons["Make it a page"].waitForExistence(timeout: 3), "Edge swipe should go back to the editor")
+    XCTAssertTrue(app.buttons["Make it a page"].waitForExistence(timeout: 5), "Edge swipe should go back to the editor")
   }
 
   // MARK: - Helpers

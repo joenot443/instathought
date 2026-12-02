@@ -10,7 +10,7 @@
 import SwiftUI
 
 enum ScreenshotScene: String, CaseIterable {
-  case editor, inspiration, editorText, style, styleBrowser, fontPicker, colorPicker, preview, share, saved, photosDenied
+  case editor, about, inspiration, editorText, style, styleBrowser, fontPicker, colorPicker, preview, share, saved, photosDenied
   /// Opens Preview on one inspiration sample in its own style: `-screenshotScene sample -sample "Sonnet 18"`.
   case sample
   /// Renders every inspiration sample and writes its pages and a report to Documents/audit.
@@ -58,7 +58,7 @@ enum ScreenshotScene: String, CaseIterable {
   @MainActor
   func apply(to viewModel: InstaThoughtViewModel) async {
     switch self {
-    case .editor:
+    case .editor, .about:
       return
     case .inspiration:
       await pause(0.6)

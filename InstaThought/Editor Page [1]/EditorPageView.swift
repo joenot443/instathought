@@ -11,11 +11,19 @@ import Combine
 struct TextEditorPage: View {
   @ObservedObject var viewModel: InstaThoughtViewModel
   @State private var isKeyboardVisible = false
+  @State private var isAboutPresented = false
 
   var body: some View {
     VStack(spacing: 0) {
       HStack {
-        CloudWordmark()
+        Button {
+          Cloud.tap()
+          isAboutPresented = true
+        } label: {
+          CloudWordmark()
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("About InstaThought")
         Spacer()
         if isKeyboardVisible {
           Button("Done") {
@@ -72,6 +80,14 @@ struct TextEditorPage: View {
         }
       }
     }
+    .sheet(isPresented: $isAboutPresented) {
+      AboutView()
+    }
+    #if DEBUG
+    .onAppear {
+      if ScreenshotScene.current == .about { isAboutPresented = true }
+    }
+    #endif
     .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
       isKeyboardVisible = true
     }
